@@ -98,7 +98,6 @@ The Linux File System Hierarchy organizes all files and directories in a structu
 * **Example items:** Third-party application folders
 * **I would use this when:** I want to install or manage additional software.
 
-```markdown
 # Linux Troubleshooting: Scenario-Based Practice
 
 ## Example Scenario: Check if Service is Running
