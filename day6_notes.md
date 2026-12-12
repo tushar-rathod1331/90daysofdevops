@@ -97,5 +97,114 @@ The Linux File System Hierarchy organizes all files and directories in a structu
   ```
 * **Example items:** Third-party application folders
 * **I would use this when:** I want to install or manage additional software.
-```
-````[cite: 7, 8, 9]
+
+```markdown
+# Linux Troubleshooting: Scenario-Based Practice
+
+## Example Scenario: Check if Service is Running
+**Question:** How do you check if the `nginx` service is running?
+
+### Solution (Step by Step)
+1. **Check service status:**
+   ```bash
+   systemctl status nginx
+   ```
+   * **Why this command?** To see whether the service is `active`, `failed`, or `stopped`.
+2. **If the service is not found, list all services:**
+   ```bash
+   systemctl list-units --type=service
+   ```
+   * **Why this command?** To see what services exist on the system.
+3. **Check if the service is enabled on boot:**
+   ```bash
+   systemctl is-enabled nginx
+   ```
+
+---
+
+## Scenario 1: Service Not Starting
+**Question:** A web application service called `myapp` failed to start after a server reboot. What command would you run to diagnose the issue?
+
+### Solution
+1. **First check if the service is running or failed:**
+   ```bash
+   sudo systemctl status myapp
+   ```
+2. **If the `myapp` service says `dead` (inactive), start the service:**
+   ```bash
+   sudo systemctl start myapp
+   ```
+3. **Check service logs and verify if it is enabled to start on boot:**
+   ```bash
+   sudo journalctl -u myapp
+   sudo systemctl is-enabled myapp
+   ```
+
+---
+
+## Scenario 2: High CPU Usage
+**Question:** Your manager reports that the application server is slow. You SSH into the server. What command would you run to identify which process is using high CPU?
+
+### Solution
+1. **Use a command that shows live CPU usage:**
+   ```bash
+   top
+   # or
+   htop
+   ```
+2. **Show top 10 processes with high CPU usage:**
+   ```bash
+   ps aux --sort=-%cpu | head -n 10
+   ```
+3. **Kill the process:**
+   ```bash
+   kill <PID>
+   # or force kill if unresponsive
+   kill -9 <PID>
+   ```
+
+---
+
+## Scenario 3: Finding Service Logs
+**Question:** A developer asks: *"Where are the logs for the `docker` service?"* The service is managed by `systemd`. What command would you use?
+
+### Solution
+1. **Check service status first:**
+   ```bash
+   systemctl status docker
+   ```
+2. **View the last 50 lines of logs:**
+   ```bash
+   journalctl -u docker -n 50
+   ```
+3. **Follow logs in real-time:**
+   ```bash
+   journalctl -u docker -f
+   ```
+
+---
+
+## Scenario 4: File Permission Issue
+**Question:** A script at `/home/user/backup.sh` is not executing. When you run `./backup.sh`, you get `"Permission denied"`.
+
+### Solution
+1. **Check the current permissions:**
+   ```bash
+   ls -l /home/user/backup.sh
+   ```
+   * **Look for:** `-rw-r--r--` (notice there is no `x`, meaning it is not executable).
+2. **Add execute permission:**
+   ```bash
+   chmod +x /home/user/backup.sh
+   ```
+3. **Verify it worked:**
+   ```bash
+   ls -l /home/user/backup.sh
+   ```
+   * **Look for:** `-rwxr-xr-x` (notice `x` is present, meaning it is now executable).
+4. **Try running it:**
+   ```bash
+   ./backup.sh
+   ```
+
+
