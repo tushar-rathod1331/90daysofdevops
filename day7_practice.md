@@ -1,4 +1,4 @@
-```markdown<img width="839" height="378" alt="Screenshot 2026-12-15 212133" src="https://github.com/user-attachments/assets/27c71e8e-69e9-44fe-b0ff-4f613047a8fe" />
+
 
 
 ## Part 1: Launch Cloud Instance & SSH Access
@@ -26,7 +26,7 @@ icacls "rathodra-key.pem" /inheritance:r
   ```bash
   sudo systemctl status nginx
   ```
-<img width="839" height="378" alt="Screenshot 2026-12-15 212133" src="https://github.com/user-attachments/assets/12a426f4-9520-4d26-808c-ef97f60f6346" />
+
 <img width="922" height="377" alt="Screenshot 2026-12-15 213247" src="https://github.com/user-attachments/assets/dbc7d2b1-0dfb-4257-aa09-a8fc0f4aa1d9" />
 
 ---
