@@ -38,5 +38,6 @@ icacls "rathodra-key.pem" /inheritance:r
   http://<your-instance-ip>
   ```
 * You should see the **Nginx welcome page**.
-* 
+* <img width="464" height="221" alt="Screenshot 2026-12-15 224249" src="https://github.com/user-attachments/assets/437b0703-6722-4d02-bd92-6eb551d34352" />
+
 ```
