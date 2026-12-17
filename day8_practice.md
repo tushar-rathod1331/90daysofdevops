@@ -1,4 +1,4 @@
-```markdown
+
 # Day 8: Linux Users, Groups & Permissions Management
 
 ## Task 1: Create Users
