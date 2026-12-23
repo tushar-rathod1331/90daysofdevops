@@ -137,4 +137,4 @@
 * `chmod u+x` — Add execute permission for owner only
 * `ls -l` — Show file permissions and details
 ```
-````[cite: 23, 24, 25, 26]
+
