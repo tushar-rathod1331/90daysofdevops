@@ -56,3 +56,70 @@ df -h /mnt/app-data
 <img width="797" height="69" alt="Screenshot 2026-12-28 202704" src="https://github.com/user-attachments/assets/f0717e21-801b-4072-bfea-3acc86e2ed11" />
 
 <img width="509" height="45" alt="Screenshot 2026-12-28 202844" src="https://github.com/user-attachments/assets/b698b7ef-251d-4bad-b362-f055aae57e3d" />
+
+# LVM: Logical, Group & Physical Volumes & AWS EBS on EC2
+
+## 1. Volume: Logical, Groups & Physical (LVM)
+
+1. **Create Physical Volumes (PV):**
+   ```bash
+   pvcreate /dev/data /dev/data
+   ```
+   *(Note: Use the actual distinct disk device paths, e.g., `/dev/data1 /dev/data2`.)*
+
+2. **Create Volume Group (VG):**
+   ```bash
+   vgcreate tushar_vg /dev/data /dev/data
+   ```
+
+3. **Create Logical Volume (LV):**
+   ```bash
+   lvcreate -L 10G -n tushar_lv tushar_vg
+   ```
+
+### Mount the Logical Volume
+1. **Create mount directory:**
+   ```bash
+   mkdir /mnt/tushar_lv_mount
+   ```
+2. **Format the logical volume:**
+   ```bash
+   mkfs.ext4 /dev/tushar_vg/tushar_lv
+   ```
+3. **Mount the logical volume:**
+   ```bash
+   mount /dev/tushar_vg/tushar_lv /mnt/tushar_lv_mount
+   ```
+
+---
+
+## 2. Managing AWS EBS on EC2 Instance
+
+1. **Create mount directory:**
+   ```bash
+   mkdir /mnt/tushar_disk_mount
+   ```
+2. **Format the disk:**
+   ```bash
+   mkfs -t ext4 /dev/data
+   ```
+3. **Mount the disk:**
+   ```bash
+   mount /dev/data /mnt/tushar_disk_mount
+   ```
+
+---
+
+## 3. Dynamic Storage Management (LVM)
+
+```text
+[   Logical Volume (LV)   ]
+[   Volume Group (VG)     ]  <-- 22G Total
+[ PV1: 10G ]   [ PV2: 12G ]  <-- Physical Volumes
+```
+
+### Extend Logical Volume in LVM
+```bash
+lvextend -L +5G /dev/tushar_vg/tushar_lv
+```
+```
